@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildAddress, isValidLocalPart } from "@/lib/validation/email";
-import { aliasInputSchema, mailboxInputSchema } from "@/lib/validation/schemas";
+import { aliasInputSchema, domainInputSchema, mailboxInputSchema } from "@/lib/validation/schemas";
 
 describe("email validation", () => {
   it("accepts simple local parts", () => {
@@ -45,5 +45,10 @@ describe("email validation", () => {
     });
 
     expect(result.success).toBe(true);
+  });
+
+  it("validates domain input", () => {
+    expect(domainInputSchema.safeParse({ domain: "freakyswan.my.id" }).success).toBe(true);
+    expect(domainInputSchema.safeParse({ domain: "bad domain" }).success).toBe(false);
   });
 });

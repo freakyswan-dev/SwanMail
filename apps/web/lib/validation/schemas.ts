@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { isValidLocalPart } from "@/lib/validation/email";
 
+export const domainInputSchema = z.object({
+  domain: z.string().trim().toLowerCase().regex(/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/, "Invalid domain")
+});
+
 export const mailboxInputSchema = z.object({
   domainId: z.string().min(1),
   localPart: z.string().min(1).max(64).refine(isValidLocalPart, "Invalid email local-part"),
