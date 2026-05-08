@@ -39,9 +39,11 @@ export type EmailProviderEvent = {
 };
 
 export type DnsRecord = {
+  id?: string;
   type: string;
   name: string;
   value: string;
+  priority?: number;
 };
 
 export interface EmailRoutingProvider {
@@ -60,4 +62,5 @@ export interface EmailSendingProvider {
 export interface DnsProvider {
   getRecords(domain: string): Promise<DnsRecord[]>;
   verifyEmailRecords(domain: string): Promise<DomainVerificationResult>;
+  createRecord?(record: { type: string; name: string; value: string; priority?: number }): Promise<void>;
 }

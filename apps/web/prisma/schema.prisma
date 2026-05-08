@@ -77,9 +77,10 @@ model Domain {
   id           String         @id @default(cuid())
   domain       String         @unique
   provider     String
-  status       DomainStatus   @default(pending)
-  isPrimary    Boolean        @default(false)
-  createdAt    DateTime       @default(now())
+  status              DomainStatus   @default(pending)
+  isPrimary           Boolean        @default(false)
+  verificationRecords Json           @default("[]")
+  createdAt           DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
 
   mailboxes    Mailbox[]
